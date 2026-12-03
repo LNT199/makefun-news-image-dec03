@@ -1,23 +1,18 @@
-#!/usr/bin/env python3
-"""Copy the bundled front-page image to the output directory.
+"""Entry point: draw the Thursday 3 December 2026 poster.
 
-Standard library only. The image is drawn by render_poster.py (kept in
-this repository as the image's source); this program just places the
-finished PNG at the location the competition expects.
+Run with `python main.py`. It renders the whole front page with
+render_poster.py and saves it as entry.png in this directory.
 """
 import os
-import shutil
-from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "entry.png"
+from render_poster import build_poster
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    target = Path(out_dir) / "entry.png"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE, target)
+    out = build_poster()
+    print("Wrote", out)
 
 
 if __name__ == "__main__":
